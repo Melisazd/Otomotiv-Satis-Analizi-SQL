@@ -1,0 +1,1 @@
+# Otomotiv-Satis-Analizi-SQL
