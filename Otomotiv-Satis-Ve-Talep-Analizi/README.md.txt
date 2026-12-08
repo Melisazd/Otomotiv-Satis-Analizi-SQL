@@ -22,6 +22,3 @@ Uygulanan Teknikler: Veri temizleme (eksik veri filtreleme ve silme), veri tipi 
 * Ciro Liderliği: Model bazlı ciro sıralamasında **Chevrolet Corvette** en yüksek toplam satış hacmine ulaşırken, **Genesis GV80** ve **Ford Explorer** onu takip etmektedir.
 * Müşteri Memnuniyeti: İncelenen tüm modellerde ortalama müşteri puanları **4.60 ile 4.90** aralığında yoğunlaşmaktadır. Yüksek ciro getiren modeller aynı zamanda en yüksek müşteri memnuniyeti puanlarına sahiptir.
 Niş Segment Fırsatları: Mercedes S-Class ve Tesla Model 3 gibi modeller toplam satış adedinde orta sıralarda yer almasına rağmen **4.85 ve üzeri** memnuniyet puanlarıyla yüksek marka sadakati göstermektedir.
-
-Gelecek Adımlar
- SQL sorgularından elde edilen temizlenmiş veri seti **Microsoft Power BI** ortamına aktarılarak yönetici özeti niteliğinde etkileşimli bir gösterge paneli (dashboard) eklenecektir.
