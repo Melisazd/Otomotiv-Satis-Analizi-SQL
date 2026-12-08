@@ -1,27 +1,40 @@
-Otomotiv Satış, Müşteri Tercihleri ve Talep Planlama Analizi
+# Otomotiv Satış, Müşteri Tercihleri ve Talep Planlama Analizi
 
-Projenin Amacı ve İş Problemi
-Bu projede, otomotiv sektöründeki satış performansını, müşteri tercihlerini ve yıllar içindeki pazar eğilimlerini analiz ederek stok ve talep planlama süreçlerine veri odaklı içgörüler sunmak amaçlanmıştır. 
+## Projenin Amacı ve İş Problemi
 
-Çalışma kapsamında ham satış verileri temizlenmiş; marka, model, kasa tipi, yakıt verimliliği, fiyat duyarlılığı ve donanım özelliklerinin satış adetleri üzerindeki etkileri sorgulanmıştır.
+Bu projede, otomotiv sektöründeki satış verileri kullanılarak marka ve model bazında satış performansının, müşteri tercihlerinin ve yıllara göre pazar eğilimlerinin analiz edilmesi amaçlanmıştır.
 
- Kullanılan Araçlar ve Yöntemler
-Veri Tabanı ve Sorgulama: Microsoft SQL Server
-Uygulanan Teknikler: Veri temizleme (eksik veri filtreleme ve silme), veri tipi dönüşümleri (`TRY_CAST`), metin parçalama (`LEFT`), gruplama (`GROUP BY`) ve çok boyutlu sıralama analizleri.
+Çalışma kapsamında eksik veriler kontrol edilmiş; marka, model, kasa tipi, renk, yakıt türü, fiyat ve donanım özellikleri satış adetleri ve müşteri değerlendirme puanları açısından incelenmiştir. Elde edilen sonuçlarla satış performansının farklı boyutlarda değerlendirilmesi ve talep planlama süreçlerine veri odaklı içgörüler sunulması hedeflenmiştir.
 
- Analiz Başlıkları ve Kapsam
-1. Veri Hazırlığı ve Temizliği: Analiz sonuçlarını saptırabilecek eksik değer içeren kayıtların tespiti ve veritabanından temizlenmesi.
-2. Satış Performansı Analizi: Ciro ve satış adedi bazında pazar lideri olan marka, model ve üretim yıllarının belirlenmesi.
-3. Müşteri Tercihleri: Kasa tipi ve renk seçeneklerinin satış hacmine etkisinin incelenerek bayi stok dağılımı için temel oluşturulması.
-4. Yakıt Verimliliği Analizi: Yakıt türü ve menzil verimliliğinin tüketici satın alma kararları üzerindeki etkisinin ölçülmesi.
-5. Fiyat Duyarlılığı ve Memnuniyet: Araç fiyatları ile müşteri değerlendirme puanları arasındaki ilişkinin incelenmesi.
-6. Donanım ve Güvenlik Etkisi: Güvenlik ve multimedya özelliklerinin satış rakamları ve müşteri memnuniyetine katkısının değerlendirilmesi.
-7. Piyasa Eğilimi (Trend) Analizi: Yıllar içinde değişen kasa tipi ve yakıt türü taleplerinin takip edilerek gelecek dönem planlamasına ışık tutulması.
+## Kullanılan Araçlar ve Yöntemler
 
- Öne Çıkan Analiz Bulguları
-* Ciro Liderliği: Model bazlı ciro sıralamasında **Chevrolet Corvette** en yüksek toplam satış hacmine ulaşırken, **Genesis GV80** ve **Ford Explorer** onu takip etmektedir.
-* Müşteri Memnuniyeti: İncelenen tüm modellerde ortalama müşteri puanları **4.60 ile 4.90** aralığında yoğunlaşmaktadır. Yüksek ciro getiren modeller aynı zamanda en yüksek müşteri memnuniyeti puanlarına sahiptir.
-Niş Segment Fırsatları: Mercedes S-Class ve Tesla Model 3 gibi modeller toplam satış adedinde orta sıralarda yer almasına rağmen **4.85 ve üzeri** memnuniyet puanlarıyla yüksek marka sadakati göstermektedir.
+- **Veritabanı:** Microsoft SQL Server
+- **Sorgulama Aracı:** SQL Server Management Studio (SSMS)
+- **Uygulanan SQL Teknikleri:**
+  - Eksik verilerin tespiti ve veri kalitesi kontrolleri
+  - `DELETE` ile eksik kayıtların silinmesi (uygulandığında)
+  - `GROUP BY` ve `ORDER BY` ile gruplama ve sıralama
+  - `SUM`, `AVG` ve `ROUND` ile toplulaştırma ve hesaplamalar
+  - `TRY_CAST` ile veri tipi dönüşümü
+  - `LEFT` ile metin alanlarından veri çıkarımı
+  - `TOP` ile ilk sıralardaki sonuçların belirlenmesi
 
-Gelecek Adımlar
- SQL sorgularından elde edilen temizlenmiş veri seti **Microsoft Power BI** ortamına aktarılarak yönetici özeti niteliğinde etkileşimli bir gösterge paneli (dashboard) eklenecektir.
+## Analiz Başlıkları ve Kapsam
+
+1. **Veri Hazırlığı ve Kalite Kontrolü:** Eksik değer içeren kayıtların tespit edilmesi ve analiz öncesi veri kalitesinin incelenmesi.
+2. **Satış Performansı Analizi:** Marka ve model bazında satış tutarlarının ve satış adetlerinin karşılaştırılması.
+3. **Müşteri Tercihleri:** Kasa tipi ve renk seçeneklerine göre satış adetlerinin incelenmesi.
+4. **Yakıt Tüketimi ve Satış Analizi:** Yakıt türü ve MPG değerlerine göre satış tutarlarının ve satış adetlerinin karşılaştırılması.
+5. **Fiyat ve Müşteri Memnuniyeti Analizi:** Model bazında ortalama araç fiyatı, toplam satış tutarı ve müşteri değerlendirme puanlarının incelenmesi.
+6. **Güvenlik ve Donanım Özellikleri:** Güvenlik ve eğlence donanımlarına göre satış tutarlarının ve müşteri değerlendirme puanlarının karşılaştırılması.
+7. **Piyasa Eğilimi (Trend) Analizi:** Yıllara göre marka, model, kasa tipi ve yakıt türü bazında satış adetlerinin incelenmesi.
+
+## Öne Çıkan Analiz Bulguları
+
+- **Satış Performansı:** Model bazında satış tutarı sıralamasında Chevrolet Corvette ilk sırada yer alırken Genesis GV80 ve Ford Explorer üst sıralarda bulunmaktadır.
+- **Müşteri Değerlendirmeleri:** İncelenen modellerin ortalama müşteri değerlendirme puanları 4,60–4,90 aralığında yoğunlaşmaktadır.
+- **Model Karşılaştırması:** Mercedes S-Class ve Tesla Model 3 gibi modellerin müşteri değerlendirme puanları ile satış adetleri birlikte incelenerek farklı modellerin performansları karşılaştırılmıştır.
+
+## Gelecek Adımlar
+
+SQL sorgularıyla gerçekleştirilen analizlerin Microsoft Power BI ortamına aktarılması ve sonuçların etkileşimli bir yönetici raporu (dashboard) üzerinden görselleştirilmesi planlanmaktadır.
