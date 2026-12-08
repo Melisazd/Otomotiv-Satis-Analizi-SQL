@@ -1,35 +1,41 @@
 
-  -- PROJE: Otomotiv Satış, Müşteri Tercihleri ve Talep Planlama Analizi
-   VERİTABANI: Microsoft SQL Server
-   TABLO: dbo.[2023 Car Dataset]--
+-- PROJE: Otomotiv Satış, Müşteri Tercihleri ve Talep Planlama Analizi
+-- VERİTABANI: Microsoft SQL Server
+-- TABLO: dbo.[2023 Car Dataset]
 
 
--- 1. VERİ TEMİZLİĞİ VE HAZIRLIK
+-- 1. VERİ KALİTESİ KONTROLÜ VE HAZIRLIK
+
 -- Eksik (NULL) değer içeren satırların tespit edilmesi
 SELECT *
 FROM dbo.[2023 Car Dataset]
-WHERE Engine_Size_L IS NULL 
-   OR Entertainment_Features IS NULL 
-   OR Interior_Features IS NULL 
-   OR Exterior_Features IS NULL 
-   OR Customer_Ratings IS NULL 
+WHERE Engine_Size_L IS NULL
+   OR Entertainment_Features IS NULL
+   OR Interior_Features IS NULL
+   OR Exterior_Features IS NULL
+   OR Customer_Ratings IS NULL
    OR Sales_Figures_Units_Sold IS NULL;
 
--- Eksik değerlerin analiz tutarlılığı için veritabanından kaldırılması
+-- DİKKAT: Aşağıdaki işlem kayıtları veritabanından kalıcı olarak siler.
+-- Yalnızca silme işlemi gerçekten isteniyorsa yorum satırından çıkarılmalıdır.
+
+/*
 DELETE FROM dbo.[2023 Car Dataset]
-WHERE Engine_Size_L IS NULL 
-   OR Entertainment_Features IS NULL 
-   OR Interior_Features IS NULL 
-   OR Exterior_Features IS NULL 
-   OR Customer_Ratings IS NULL 
+WHERE Engine_Size_L IS NULL
+   OR Entertainment_Features IS NULL
+   OR Interior_Features IS NULL
+   OR Exterior_Features IS NULL
+   OR Customer_Ratings IS NULL
    OR Sales_Figures_Units_Sold IS NULL;
+*/
 
 
 -- 2. GENEL SATIŞ VE PERFORMANS ANALİZİ
--- Toplam ciroya (satış tutarına) göre en yüksek performans gösteren otomobil markası
+
+-- Toplam satış tutarına göre en yüksek performans gösteren otomobil markası
 SELECT TOP 1
     Car_Make,
-    SUM(Price) AS total_sales
+    SUM(Price * Sales_Figures_Units_Sold) AS total_sales
 FROM dbo.[2023 Car Dataset]
 GROUP BY Car_Make
 ORDER BY total_sales DESC;
@@ -49,7 +55,7 @@ SELECT TOP 10
     year,
     SUM(Sales_Figures_Units_Sold) AS total_units_sold
 FROM dbo.[2023 Car Dataset]
-GROUP BY 
+GROUP BY
     Car_Make,
     Car_Model,
     year
@@ -57,15 +63,16 @@ ORDER BY total_units_sold DESC;
 
 
 -- 3. MÜŞTERİ TERCİHLERİ VE STOK PLANLAMA ANALİZİ
--- Marka, model, kasa tipi ve renk seçeneklerine göre müşteri tercih dağılımı
-SELECT 
+
+-- Marka, model, kasa tipi ve renk seçeneklerine göre satış dağılımı
+SELECT
     Car_Make,
     Car_Model,
     Body_Type,
     Color_Options,
     SUM(Sales_Figures_Units_Sold) AS total_units_sold
 FROM dbo.[2023 Car Dataset]
-GROUP BY 
+GROUP BY
     Car_Make,
     Car_Model,
     Body_Type,
@@ -73,23 +80,24 @@ GROUP BY
 ORDER BY total_units_sold DESC;
 
 
--- 4. YAKIT VERİMLİLİĞİNİN SATIŞLARA ETKİSİ
--- Yakıt tüketim verimliliğine (menzil/mil başına galon) göre en yüksek ciro getiren ilk 10 model
+-- 4. YAKIT TÜKETİMİ VE SATIŞ ANALİZİ
+
+-- Yakıt türü ve verimlilik değerlerine göre en yüksek satış tutarına ulaşan ilk 10 model
 SELECT TOP 10
     Car_Make,
     Car_Model,
     Fuel_Type,
     Mileage_MPG,
-    SUM(Price) AS total_sales
+    SUM(Price * Sales_Figures_Units_Sold) AS total_sales
 FROM dbo.[2023 Car Dataset]
-GROUP BY 
+GROUP BY
     Car_Make,
     Car_Model,
     Fuel_Type,
     Mileage_MPG
 ORDER BY total_sales DESC;
 
--- Yakıt verimliliğine göre en yüksek satış adedine ulaşan ilk 10 model
+-- Yakıt türü ve verimlilik değerlerine göre en yüksek satış adedine ulaşan ilk 10 model
 SELECT TOP 10
     Car_Make,
     Car_Model,
@@ -97,7 +105,7 @@ SELECT TOP 10
     Mileage_MPG,
     SUM(Sales_Figures_Units_Sold) AS total_units_sold
 FROM dbo.[2023 Car Dataset]
-GROUP BY 
+GROUP BY
     Car_Make,
     Car_Model,
     Fuel_Type,
@@ -105,32 +113,40 @@ GROUP BY
 ORDER BY total_units_sold DESC;
 
 
--- 5. FİYAT DUYARLILIĞI VE MÜŞTERİ MEMNUNİYETİ İLİŞKİSİ
--- Modellerin toplam cirosu, ortalama satış fiyatı ve ortalama müşteri değerlendirme puanları
+-- 5. FİYAT VE MÜŞTERİ MEMNUNİYETİ ANALİZİ
+
+-- Modellerin toplam satış tutarı, ortalama satış fiyatı ve ortalama müşteri değerlendirme puanları
 SELECT
     Car_Make,
     Car_Model,
-    SUM(Price) AS total_sales,
+    SUM(Price * Sales_Figures_Units_Sold) AS total_sales,
     AVG(Price) AS avg_price,
-    ROUND(AVG(TRY_CAST(LEFT(Customer_Ratings, 3) AS FLOAT)), 2) AS avg_ratings
+    ROUND(
+        AVG(TRY_CAST(LEFT(Customer_Ratings, 3) AS FLOAT)),
+        2
+    ) AS avg_ratings
 FROM dbo.[2023 Car Dataset]
-GROUP BY 
+GROUP BY
     Car_Make,
     Car_Model
 ORDER BY total_sales DESC;
 
 
--- 6. GÜVENLİK VE DONANIM ÖZELLİKLERİNİN ETKİSİ
--- Güvenlik ve eğlence donanımlarının satış tutarı ve müşteri puanları üzerindeki etkisi
+-- 6. GÜVENLİK VE DONANIM ÖZELLİKLERİNE GÖRE SATIŞ ANALİZİ
+
+-- Güvenlik ve eğlence donanımlarına göre satış tutarı ve müşteri puanlarının karşılaştırılması
 SELECT
     Car_Make,
     Car_Model,
-    SUM(Price) AS total_sales,
-    ROUND(AVG(TRY_CAST(LEFT(Customer_Ratings, 3) AS FLOAT)), 2) AS avg_ratings,
+    SUM(Price * Sales_Figures_Units_Sold) AS total_sales,
+    ROUND(
+        AVG(TRY_CAST(LEFT(Customer_Ratings, 3) AS FLOAT)),
+        2
+    ) AS avg_ratings,
     safety_features,
     Entertainment_Features
 FROM dbo.[2023 Car Dataset]
-GROUP BY 
+GROUP BY
     Car_Make,
     Car_Model,
     safety_features,
@@ -139,43 +155,44 @@ ORDER BY total_sales DESC;
 
 
 -- 7. PİYASA EĞİLİMİ (TREND) ANALİZİ
--- Yıllara göre marka ve model popülerliğinin değişimi
-SELECT 
-    year, 
-    Car_Make, 
-    Car_Model, 
+
+-- Yıllara göre marka ve model satış adetlerinin değişimi
+SELECT
+    year,
+    Car_Make,
+    Car_Model,
     SUM(Sales_Figures_Units_Sold) AS total_units_sold
 FROM dbo.[2023 Car Dataset]
-GROUP BY 
-    year, 
-    Car_Make, 
+GROUP BY
+    year,
+    Car_Make,
     Car_Model
-ORDER BY 
-    year ASC, 
+ORDER BY
+    year ASC,
     total_units_sold DESC;
 
--- Yıllara göre kasa tipi (Body Type) talep eğilimi
-SELECT 
-    year, 
-    Body_Type, 
+-- Yıllara göre kasa tipi talep eğilimi
+SELECT
+    year,
+    Body_Type,
     SUM(Sales_Figures_Units_Sold) AS total_units_sold
 FROM dbo.[2023 Car Dataset]
-GROUP BY 
-    year, 
+GROUP BY
+    year,
     Body_Type
-ORDER BY 
-    year ASC, 
+ORDER BY
+    year ASC,
     total_units_sold DESC;
 
--- Yıllara göre yakıt türü (Fuel Type) talep eğilimi
-SELECT 
-    year, 
-    Fuel_Type, 
+-- Yıllara göre yakıt türü talep eğilimi
+SELECT
+    year,
+    Fuel_Type,
     SUM(Sales_Figures_Units_Sold) AS total_units_sold
 FROM dbo.[2023 Car Dataset]
-GROUP BY 
-    year, 
+GROUP BY
+    year,
     Fuel_Type
-ORDER BY 
-    year ASC, 
+ORDER BY
+    year ASC,
     total_units_sold DESC;
